@@ -1,0 +1,45 @@
+Configuração do ambiente:
+
+Baixar os requisitos mínimos do projeto com npm: 
+npm install -g express express-generator
+
+Cria o projeto com: npx express-generator --view=ejs --git nome-do-projeto
+
+Etra no projeto: cd nome-do-projeto
+
+Instala algumas dependencias: npm install
+Correção automática de algumas vulnerabilidades: npm audit fix --force
+audit - faz a verificação das vulnerabilidades
+fix - tenta corrigir automaticamente as vulnerabilidades encontradas
+--force - fala pro sistema ignorar as restrições de versão do package.json (que serve para gerenciamento de versão de alguns pacotes baixados)
+
+Baixar outras dependencias necessárias do projeto com npm: 
+npm install sequelize mysql2 dotenv multer bcryptjs express-session connect-flash
+*sequelize -> configuração sql via objeto de linguagem
+*mysql2 -> conexão sql com o banco e consulta
+*dotenv -> carrega as variaveis de ambiente (para interpretar o .env)
+*multer -> Middleware que processa o upload de arquivos enviados via HTTP.
+*bcryptjs -> Biblioteca para hashing de senhas
+*express-session -> Middleware para criar sessões de usuários no servidor (serve pra armazenar informações de usuários pra guardar o login
+e na próxima vez que o usuário tentar logar não precisar de senhas)
+*Connect-flash -> Middleware utilizado com as sessões para armazenar mensagem de erro ou sucesso para mostrar ao usuário.
+
+Instalar a ferramenta que faz o controle de versão desenvolvimento e não produção (se estiver no ar e um arquivo for alterado ele reinicia a aplicação)
+npm install ---save-dev nodemon
+
+Mudar a variável "scripts" no package e adicionar  "dev": "nodemon ./bin/www" no arquivo package.json
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+Até aqui foi a configuração do ambiente, o resto será o que for necessário para a aplicação, ou seja, criar os arquivos necessários, lembrando que o que:
+view: é a pasta onde estará os arquivos que o usuário irá visualizar, via de regra em EJS, HTML, etc.
+routes: é o gerenciador de rotas do aplicativo, onde você pode pegar por method post ou get (
+    "router.post('/register', userController.register);" userController.register - nomeArquivo.função-que-controla
+    "router.get('/', function(req, res, next)" req- requisição; res- resposta.
+)
+app.js: é o aplicativo principal/controlador de dependencias. Ou seja, por mais que tenha baixado as dependencias é no app.js que configura-se
+para utilizá-las, caso contrário elas não serão utilizadas. O aplicativo em si começa no index.ejs (ou onde quer que o router indique para começar)
+modules: é onde cria-se o modelo de objetos que se transformarão em uma tabela num banco.
+public: é tudo aquilo que pode ser acessado por URL.
+node_modules: Módulos do node criado pelo express
+bin: configurações gerais do sistema também configurados pelo express com o objetivo de possobilitar a rodar no HTTP
