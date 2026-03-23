@@ -1,0 +1,37 @@
+  <!-- Começo da aba de navegação (header)-->
+  <nav class="navbar sticky-top navbar-expand-lg navbar-light  bg-light">
+    
+    <div class="container d-flex align-items-center gap-4">
+
+      <!-- definição do nome do site -->
+      <a href="/" class="navbar-brand">Navbar</a>
+
+      <!-- definição do botão para abrir o menu lateral -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!--definição do menu lateral-->
+      <div class="offcanvas offcanvas-start" id="menuLateral">
+      <!--offcanvas header-->
+        <div class="offcanvas-header">
+          <h5> Menu Lateral</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+      <!--offcanvas body-->
+        <div class="offcanvas-body ms-lg-auto me-3 gap-3">
+          <ul class="navbar-nav gap-4">
+            <li class="nav-item"><a href="/home" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="/profile" class="nav-link">Perfil</a></li>
+            <li class="nav-item"><a href="/searchPg" class="nav-link">Search</a></li>
+          </ul>
+          <hr class="d-lg-none">
+          <a href="/login" class="btn btn-outline-primary">Login</a>
+          <a href="/register" class="btn btn-outline-secondary">Register</a>
+        </div>
+      </div>
+
+
+    </div>
+  </nav>
+  <!-- Fim da aba de navegação (header)-->
